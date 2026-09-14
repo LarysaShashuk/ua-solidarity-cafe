@@ -3,6 +3,7 @@
  * so this file is the single place where the words and image paths live.
  */
 import type { SocialIconName } from "@/components/brand/SocialIcon/SocialIcon";
+import { asset } from "@/lib/asset";
 
 export interface NavItem {
   label: string;
@@ -58,12 +59,12 @@ export interface ProduceItem {
 }
 
 export const PRODUCE: ProduceItem[] = [
-  { kind: "pepper", src: "/assets/produce/pepper.svg", width: 185, height: 84 },
-  { kind: "carrot", src: "/assets/produce/carrot.svg", width: 191, height: 340 },
-  { kind: "tomato", src: "/assets/produce/tomato.svg", width: 129, height: 131 },
-  { kind: "beetroot", src: "/assets/produce/beetroot.svg", width: 370, height: 355 },
-  { kind: "radish", src: "/assets/produce/radish.svg", width: 118, height: 265 },
-  { kind: "garlic", src: "/assets/produce/garlic.svg", width: 92, height: 98 },
+  { kind: "pepper", src: asset("/assets/produce/pepper.svg"), width: 185, height: 84 },
+  { kind: "carrot", src: asset("/assets/produce/carrot.svg"), width: 191, height: 340 },
+  { kind: "tomato", src: asset("/assets/produce/tomato.svg"), width: 129, height: 131 },
+  { kind: "beetroot", src: asset("/assets/produce/beetroot.svg"), width: 370, height: 355 },
+  { kind: "radish", src: asset("/assets/produce/radish.svg"), width: 118, height: 265 },
+  { kind: "garlic", src: asset("/assets/produce/garlic.svg"), width: 92, height: 98 },
 ];
 
 /* ---------------------------------------------------------------- Café */
@@ -75,7 +76,7 @@ export const CAFE_HERO = {
   primaryCta: { label: "Make a donation", href: LINKS.donate },
   secondaryCta: { label: "Book catering", href: LINKS.catering },
   image: {
-    src: "/assets/photos/cafe-hero-illustration.png",
+    src: asset("/assets/photos/cafe-hero-illustration.png"),
     alt: "A plate of varenyky with fried onion and sour cream",
   },
 };
@@ -123,7 +124,7 @@ export const REASONS = {
   eyebrow: "What to expect",
   title: "Five reasons people come back",
   image: {
-    src: "/assets/photos/reasons-center-illustration.png",
+    src: asset("/assets/photos/reasons-center-illustration.png"),
     alt: "Cheburek with salad and pepper relish on a plate",
   },
   left: [
@@ -137,7 +138,7 @@ export const REASONS = {
       reverse: true,
     },
   ] satisfies ReasonContent[],
-  ornament: { src: "/assets/produce/vegys.png", width: 742, height: 768 },
+  ornament: { src: asset("/assets/produce/vegys.png"), width: 742, height: 768 },
   right: [
     {
       title: "Support Through Food",
@@ -152,7 +153,7 @@ export const REASONS = {
 };
 
 export const SUNFLOWER_BANNER = {
-  src: "/assets/banner/illustration.svg",
+  src: asset("/assets/banner/illustration.svg"),
   /** Spin direction and duration per flower, left to right. */
   spins: [
     { direction: "cw", seconds: 34 },
@@ -177,7 +178,7 @@ export interface GalleryTileContent {
 export type GalleryColumnContent = [GalleryTileContent, GalleryTileContent];
 
 const photo = (file: string, alt: string, size: GallerySize, tint: GalleryTint): GalleryTileContent => ({
-  src: `/assets/photos/${file}`,
+  src: asset(`/assets/photos/${file}`),
   alt,
   size,
   tint,
