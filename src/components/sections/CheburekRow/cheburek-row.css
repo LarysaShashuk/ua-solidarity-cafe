@@ -1,0 +1,25 @@
+.cheburek-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--sc-orange);
+}
+
+.cheburek-row__item {
+  display: block;
+  flex-shrink: 0;
+  will-change: transform;
+}
+
+.cheburek-row__item:hover,
+.cheburek-row__item--shaking {
+  animation: cheb-shake 760ms var(--ease-out);
+  animation-delay: calc(var(--shake-index, 0) * 70ms);
+}
+
+@media (max-width: 640px) {
+  .cheburek-row__item:nth-child(n + 4) {
+    display: none;
+  }
+}

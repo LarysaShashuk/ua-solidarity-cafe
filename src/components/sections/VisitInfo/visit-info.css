@@ -1,0 +1,54 @@
+.visit-info {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 40px var(--site-gutter);
+  background: var(--sc-sky);
+}
+
+.visit-info__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+  padding: 48px;
+  border-radius: var(--radius-card);
+  background: var(--sc-page-white);
+  box-shadow: var(--shadow-card);
+}
+
+.visit-info__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.visit-info__items {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 40px;
+  align-self: stretch;
+}
+
+.visit-info__divider {
+  align-self: stretch;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--sc-cream-line);
+}
+
+.visit-info__footnote {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sc-taupe);
+}
+
+@media (max-width: 640px) {
+  .visit-info__card {
+    padding: var(--space-5);
+  }
+}

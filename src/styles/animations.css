@@ -1,0 +1,40 @@
+/* Shared keyframes. Components reference these by name. */
+@keyframes sunflower-spin-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes sunflower-spin-ccw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+@keyframes gallery-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 9px)); }
+}
+@keyframes veg-shake {
+  0% { transform: translateY(0) rotate(0deg); }
+  12% { transform: translateY(-2px) rotate(-3.2deg); }
+  28% { transform: translateY(1px) rotate(2.6deg); }
+  44% { transform: translateY(-1px) rotate(-1.8deg); }
+  60% { transform: translateY(0.5px) rotate(1.1deg); }
+  78% { transform: translateY(0) rotate(-0.5deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+@keyframes cheb-shake {
+  0% { transform: translateY(0) rotate(0deg); }
+  12% { transform: translateY(-2.5px) rotate(-4deg); }
+  28% { transform: translateY(1.5px) rotate(3.2deg); }
+  44% { transform: translateY(-1px) rotate(-2.2deg); }
+  60% { transform: translateY(0.5px) rotate(1.3deg); }
+  78% { transform: translateY(0) rotate(-0.6deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

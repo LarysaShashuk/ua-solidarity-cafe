@@ -1,0 +1,11 @@
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+@media (max-width: 640px) {
+  .section-heading {
+    gap: var(--space-5);
+  }
+}

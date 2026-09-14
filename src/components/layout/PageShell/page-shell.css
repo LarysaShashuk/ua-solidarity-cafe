@@ -1,0 +1,18 @@
+.page-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 20px 0;
+  overflow: hidden;
+  background: var(--surface-page);
+}
+
+/* The hero sections sit slightly under the header, as in the design. */
+.page-shell__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  margin-top: -24px;
+}

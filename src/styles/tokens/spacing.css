@@ -1,0 +1,26 @@
+/* Solidarity Café design system — spacing tokens. */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 140px;
+  --space-11: 180px;
+
+  --gutter: 32px;
+  --page-max: 1728px;
+  --measure: 60ch;
+
+  /* Site layout rhythm */
+  --site-gutter: clamp(24px, 4.6vw, 80px);
+  --section-gap: 56px;
+  --section-y: 100px;
+  --card-pad: 40px;
+  --control-pad-y: 14px;
+  --control-pad-x: 26px;
+}

@@ -1,0 +1,85 @@
+/* Positions are expressed against the 1728px design canvas and scale with the container. */
+.produce-scatter {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.produce-scatter__item {
+  position: absolute;
+  display: block;
+  pointer-events: auto;
+  will-change: transform;
+}
+
+.produce-scatter__item:hover,
+.produce-scatter__item--shaking {
+  animation: veg-shake 900ms var(--ease-out);
+  animation-delay: calc(var(--shake-index, 0) * 70ms);
+}
+
+.produce-scatter__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0.7;
+  transform-origin: 0 0;
+}
+
+.produce-scatter__item--pepper {
+  left: 3.68%;
+  top: 144px;
+  width: 10.71%;
+}
+.produce-scatter__item--pepper .produce-scatter__image {
+  transform: rotate(22.07deg);
+}
+
+.produce-scatter__item--carrot {
+  left: 4.34%;
+  top: 552px;
+  width: 11.04%;
+}
+.produce-scatter__item--carrot .produce-scatter__image {
+  transform: rotate(-24.13deg);
+}
+
+.produce-scatter__item--tomato {
+  left: 91.66%;
+  top: 588px;
+  width: 7.48%;
+}
+.produce-scatter__item--tomato .produce-scatter__image {
+  transform: matrix(-0.966, 0.259, 0.259, 0.966, 0, 0);
+}
+
+.produce-scatter__item--beetroot {
+  left: 72.8%;
+  top: 1px;
+  width: 21.41%;
+}
+
+.produce-scatter__item--radish {
+  left: 67.19%;
+  top: -139px;
+  width: 6.83%;
+}
+.produce-scatter__item--radish .produce-scatter__image {
+  transform: rotate(13.951deg);
+}
+
+.produce-scatter__item--garlic {
+  left: 21.09%;
+  top: -63px;
+  width: 5.35%;
+}
+.produce-scatter__item--garlic .produce-scatter__image {
+  transform: rotate(-8.34deg);
+}
+
+@media (max-width: 900px) {
+  .produce-scatter {
+    display: none;
+  }
+}

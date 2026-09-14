@@ -1,0 +1,37 @@
+/* Solidarity Café design system — typography tokens. DM Sans is the entire type system. */
+:root {
+  --font-core: var(--font-dm-sans, "DM Sans"), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+  --weight-black: 900;
+
+  --size-display-xl: 76px;
+  --size-display: 56px;
+  --size-h1: 40px;
+  --size-h2: 30px;
+  --size-h3: 22px;
+  --size-lead: 20px;
+  --size-body: 17px;
+  --size-small: 15px;
+  --size-caption: 13px;
+  --size-label: 12px;
+
+  --leading-tight: 1.02;
+  --leading-snug: 1.15;
+  --leading-normal: 1.5;
+  --leading-loose: 1.65;
+
+  --tracking-display: -0.03em;
+  --tracking-heading: -0.015em;
+  --tracking-body: 0em;
+  --tracking-label: 0.14em;
+  --tracking-eyebrow: 0.37em;
+
+  /* Display headline shadow used on every uppercase title */
+  --shadow-display: 4px 6px 7.5px rgba(121, 15, 15, 0.2);
+}

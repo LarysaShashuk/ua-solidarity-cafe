@@ -1,0 +1,27 @@
+/* Solidarity Café design system — radii, borders, motion. */
+:root {
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 28px;
+  --radius-xl: 40px;
+  --radius-hero: 50px;
+  --radius-card: 24px;
+  --radius-reason: 23px;
+  --radius-pill: 999px;
+
+  --border-width: 1px;
+  --border-hairline: 1px solid var(--border-soft);
+  --border-ink: 1px solid var(--sc-ink);
+  --border-quiet: 1px solid var(--border-soft);
+
+  --shadow-card: inset 0 0 0 1px var(--sc-cream-soft), 0 12px 24px rgba(0, 0, 0, 0.0588);
+
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 420ms;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --press-shift: 2px;
+  --hover-lift: -2px;
+}

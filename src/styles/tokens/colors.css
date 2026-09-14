@@ -1,0 +1,73 @@
+/* Solidarity Café design system — colour tokens (imported from the Claude Design system). */
+:root {
+  /* ---- Brand base palette ---- */
+  --sc-green: #85b957;
+  --sc-pink: #ffd0dd;
+  --sc-red: #790f0f;
+  --sc-orange: #e8871e;
+  --sc-cream: #f8f0e5;
+  --sc-violet: #8d5a97;
+
+  /* ---- Tints & shades ---- */
+  --sc-green-dark: #5f8b38;
+  --sc-green-light: #c3dea6;
+  --sc-pink-deep: #f5a3bb;
+  --sc-red-soft: #a52424;
+  --sc-orange-light: #f6c489;
+  --sc-orange-dark: #d0741a;
+  --sc-violet-light: #c8a9cf;
+  --sc-violet-dark: #7a4a83;
+  --sc-cream-deep: #efe2cd;
+
+  /* ---- Ink & neutrals (warm, never pure grey) ---- */
+  --sc-ink: #1c1713;
+  --sc-ink-2: #4a403a;
+  --sc-ink-3: #7d7269;
+  --sc-line: #ddcfba;
+  --sc-white: #fffdf9;
+
+  /* ---- Page-level colours used by the site layouts ---- */
+  --sc-page-white: #ffffff;
+  --sc-ink-deep: #08070a;
+  --sc-brown: #331d1d;
+  --sc-brown-deep: #4a1a1a;
+  --sc-taupe: #706461;
+  --sc-sky: #e8f6ff;
+  --sc-cream-soft: #faf5ed;
+  --sc-cream-line: #eae2d5;
+  --sc-mint: #e4f2d6;
+  --sc-mint-ink: #4a7c2f;
+  --sc-butter: #ffefcd;
+  --sc-tint-sand: #efe5d9;
+  --sc-tint-clay: #e5d9cc;
+  --sc-tint-wheat: #e9dec0;
+  --sc-red-line: #8d1c1c;
+
+  /* ---- Semantic surfaces ---- */
+  --surface-page: var(--sc-page-white);
+  --surface-card: var(--sc-white);
+  --surface-raised: var(--sc-cream-deep);
+  --surface-invert: var(--sc-red);
+  --surface-accent: var(--sc-green);
+  --surface-soft: var(--sc-pink);
+  --surface-quiet: var(--sc-violet-light);
+
+  /* ---- Semantic text ---- */
+  --text-body: var(--sc-ink);
+  --text-muted: var(--sc-ink-2);
+  --text-faint: var(--sc-ink-3);
+  --text-invert: var(--sc-cream);
+  --text-accent: var(--sc-red);
+  --text-link: var(--sc-red);
+  --text-link-hover: var(--sc-orange);
+
+  /* ---- Semantic lines & focus ---- */
+  --border-strong: var(--sc-ink);
+  --border-soft: var(--sc-line);
+  --focus-ring: var(--sc-violet);
+
+  /* ---- Status ---- */
+  --status-open: var(--sc-green);
+  --status-urgent: var(--sc-red);
+  --status-note: var(--sc-orange);
+}

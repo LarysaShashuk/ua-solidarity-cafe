@@ -1,0 +1,32 @@
+.sunflower-banner {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-6);
+  padding: 60px var(--site-gutter);
+  background: rgba(255, 208, 221, 0.3);
+}
+
+.sunflower-banner__item {
+  flex: 0 1 180px;
+  width: 160px;
+  min-width: 0;
+  height: 120px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  animation-name: sunflower-spin-cw;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.sunflower-banner__item--ccw {
+  animation-name: sunflower-spin-ccw;
+}
+
+@media (max-width: 640px) {
+  .sunflower-banner__item:nth-child(n + 4) {
+    display: none;
+  }
+}
