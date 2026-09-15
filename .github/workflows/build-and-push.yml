@@ -8,13 +8,20 @@
 # package.json `version`. Pushes run only on main and `v*` tags so the commit
 # count stays unique per image.
 #
+# The tags are written to the job summary and raised as a notice annotation, so
+# the version that was published is visible on the run page without opening the
+# logs.
+#
 # This sits alongside deploy-pages.yml rather than replacing it: Pages serves
 # the site under /<repo>/, the image serves the same site at the root.
 #
-# One-time setup (cannot be done from code): after the first push, open the
-# ghcr.io/larysashashuk/ua-solidarity-cafe package on GitHub (the repo owner's
-# profile → Packages) and set its visibility to Public so the image can be
-# pulled without credentials.
+# One-time setup (cannot be done from code, and there is no REST API for it):
+# after the first push, the *repository owner* must open the package at
+# https://github.com/users/<owner>/packages/container/ua-solidarity-cafe/settings
+# and set its visibility to Public so the image can be pulled without
+# credentials. Repository collaborators with push access cannot do this —
+# a repo-linked package inherits the repo's access permissions but not its
+# visibility control. Note the change is irreversible.
 
 name: Build and push
 
@@ -74,9 +81,30 @@ jobs:
           sha7=${GITHUB_SHA::7}
           # GHCR rejects uppercase names and the owner (LarysaShashuk) has
           # some, so lowercase the whole owner/repo pair.
-          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
-          echo "tag=${major_minor}.${count}" >> "$GITHUB_OUTPUT"
-          echo "sha_tag=${major_minor}.${count}-${sha7}" >> "$GITHUB_OUTPUT"
+          image=ghcr.io/${GITHUB_REPOSITORY,,}
+          tag=${major_minor}.${count}
+          sha_tag=${major_minor}.${count}-${sha7}
+
+          echo "image=${image}" >> "$GITHUB_OUTPUT"
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          echo "sha_tag=${sha_tag}" >> "$GITHUB_OUTPUT"
+
+          # Surface the tag on the run page. This is written before the push so
+          # the intended version is visible even if the build then fails.
+          echo "::notice title=Image tag::${image}:${tag}"
+          {
+            echo "## \`${image}:${tag}\`"
+            echo
+            echo "| Tag | Pull |"
+            echo "| --- | --- |"
+            echo "| \`${tag}\` | \`docker pull ${image}:${tag}\` |"
+            echo "| \`${sha_tag}\` | \`docker pull ${image}:${sha_tag}\` |"
+            if [ "$GITHUB_REF" = 'refs/heads/main' ]; then
+              echo "| \`latest\` | \`docker pull ${image}:latest\` |"
+            fi
+            echo
+            echo "<sub>Patch slot is \`git rev-list --count HEAD\` (${count}), not the package.json patch.</sub>"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
@@ -89,6 +117,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push
+        id: push
         uses: docker/build-push-action@v7
         with:
           context: .
@@ -102,3 +131,7 @@ jobs:
             org.opencontainers.image.version=${{ steps.tag.outputs.tag }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Record pushed digest
+        run: |
+          echo "Pushed \`${{ steps.push.outputs.digest }}\`" >> "$GITHUB_STEP_SUMMARY"
