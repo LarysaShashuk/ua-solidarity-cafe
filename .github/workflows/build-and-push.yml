@@ -1,0 +1,104 @@
+# CI: run the production build on every push/PR, then build the Docker image
+# and push it to ghcr.io on main and v* tags.
+#
+# Image tags are <major>.<minor>.<commit-count> (monotonic — the patch is the
+# git commit count from `git rev-list --count HEAD`, not the package.json
+# patch), plus an immutable <major>.<minor>.<commit-count>-<sha7> tag for
+# commit traceability, plus `latest` on main. <major>.<minor> comes from
+# package.json `version`. Pushes run only on main and `v*` tags so the commit
+# count stays unique per image.
+#
+# This sits alongside deploy-pages.yml rather than replacing it: Pages serves
+# the site under /<repo>/, the image serves the same site at the root.
+#
+# One-time setup (cannot be done from code): after the first push, open the
+# ghcr.io/larysashashuk/ua-solidarity-cafe package on GitHub (the repo owner's
+# profile → Packages) and set its visibility to Public so the image can be
+# pulled without credentials.
+
+name: Build and push
+
+on:
+  push:
+    branches: ['main']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          # Matches the Dockerfile's node:24-slim so CI validates the same
+          # toolchain the image is built with.
+          node-version: 24
+          cache: yarn
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      # No NEXT_PUBLIC_BASE_PATH here: this mirrors the container's root-served
+      # build. deploy-pages.yml sets the base path for the Pages build.
+      - name: Production build
+        run: yarn build
+
+  build-and-push:
+    # PRs only run the build job; images are pushed from main and v* tags.
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # Full history is required so `git rev-list --count` yields the real
+          # commit count (the default shallow clone would return 1).
+          fetch-depth: 0
+
+      - name: Compute image name and tags
+        id: tag
+        run: |
+          version=$(jq -r .version package.json)
+          # Take only <major>.<minor>; the patch slot is the commit count.
+          major_minor=$(echo "$version" | cut -d. -f1-2)
+          count=$(git rev-list --count HEAD)
+          sha7=${GITHUB_SHA::7}
+          # GHCR rejects uppercase names and the owner (LarysaShashuk) has
+          # some, so lowercase the whole owner/repo pair.
+          echo "image=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+          echo "tag=${major_minor}.${count}" >> "$GITHUB_OUTPUT"
+          echo "sha_tag=${major_minor}.${count}-${sha7}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ steps.tag.outputs.image }}:${{ steps.tag.outputs.tag }}
+            ${{ steps.tag.outputs.image }}:${{ steps.tag.outputs.sha_tag }}
+            ${{ github.ref == 'refs/heads/main' && format('{0}:latest', steps.tag.outputs.image) || '' }}
+          labels: |
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ steps.tag.outputs.tag }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
