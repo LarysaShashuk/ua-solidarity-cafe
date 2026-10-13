@@ -1,0 +1,19 @@
+# Keep the build context small and stop host artefacts from shadowing the ones
+# the image builds itself (`COPY . .` would otherwise overwrite the container's
+# node_modules with the host's, and ship a stale `out/`).
+node_modules
+.next
+out
+build
+.git
+.github
+.idea
+*.iml
+*.tsbuildinfo
+.DS_Store
+.env*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+Dockerfile
+.dockerignore
