@@ -6,11 +6,11 @@ import { Eyebrow } from "@/components/ui/Eyebrow/Eyebrow";
 import "./home-hero.css";
 
 export interface HomeHeroProps {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
-  lead: string;
-  primaryCta: { label: string; href: string };
-  secondaryCta: { label: string; href: string };
+  lead?: string;
+  primaryCta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
   /** Decorative layer rendered behind the card, e.g. `<ProduceScatter />`. */
   decoration?: ReactNode;
   className?: string;
@@ -23,21 +23,29 @@ export function HomeHero({ eyebrow, title, lead, primaryCta, secondaryCta, decor
       {decoration}
       <div className="home-hero__inner">
         <div className="home-hero__card">
-          <Eyebrow align="center" className="home-hero__eyebrow">
-            {eyebrow}
-          </Eyebrow>
+          {eyebrow && (
+            <Eyebrow align="center" className="home-hero__eyebrow">
+              {eyebrow}
+            </Eyebrow>
+          )}
           <DisplayTitle as="h1" size="hero" align="center" className="home-hero__title">
             <span id="home-hero-title">{title}</span>
           </DisplayTitle>
-          <p className="home-hero__lead">{lead}</p>
-          <div className="home-hero__actions">
-            <Button href={primaryCta.href} variant="primary" icon={<ArrowRightIcon />}>
-              {primaryCta.label}
-            </Button>
-            <Button href={secondaryCta.href} variant="outline">
-              {secondaryCta.label}
-            </Button>
-          </div>
+          {lead && <p className="home-hero__lead">{lead}</p>}
+          {(primaryCta || secondaryCta) && (
+            <div className="home-hero__actions">
+              {primaryCta && (
+                <Button href={primaryCta.href} variant="primary" icon={<ArrowRightIcon />}>
+                  {primaryCta.label}
+                </Button>
+              )}
+              {secondaryCta && (
+                <Button href={secondaryCta.href} variant="outline">
+                  {secondaryCta.label}
+                </Button>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </section>

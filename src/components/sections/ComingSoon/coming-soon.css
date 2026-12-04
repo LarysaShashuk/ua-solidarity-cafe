@@ -1,0 +1,28 @@
+/* Fills whatever height the page shell has left, with the logo and message centred in it. */
+.coming-soon {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+.coming-soon__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  padding: var(--space-6) var(--site-gutter);
+}
+
+.coming-soon__logo {
+  width: 220px;
+  height: auto;
+  color: var(--sc-violet);
+}
+
+/* The placeholder shows the banner's sunflowers without its pink band. */
+.coming-soon .sunflower-banner {
+  background: none;
+}

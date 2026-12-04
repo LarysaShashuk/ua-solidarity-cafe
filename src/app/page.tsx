@@ -1,7 +1,8 @@
-import { HomeHero } from "@/components/sections/HomeHero/HomeHero";
-import { ProduceScatter } from "@/components/sections/ProduceScatter/ProduceScatter";
-import { HOME_HERO, PRODUCE } from "@/content/site";
+import { ComingSoon } from "@/components/sections/ComingSoon/ComingSoon";
+import { SunflowerBanner } from "@/components/sections/SunflowerBanner/SunflowerBanner";
+import { COMING_SOON, SUNFLOWER_BANNER } from "@/content/site";
 
+/** Placeholder home page. The real one is built from `HomeHero` with `HOME_HERO` and `PRODUCE`. */
 export default function HomePage() {
-  return <HomeHero {...HOME_HERO} decoration={<ProduceScatter items={PRODUCE} />} />;
+  return <ComingSoon {...COMING_SOON} banner={<SunflowerBanner {...SUNFLOWER_BANNER} />} />;
 }

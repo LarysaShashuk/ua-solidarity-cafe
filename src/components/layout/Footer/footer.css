@@ -54,6 +54,11 @@
   opacity: 0.8;
 }
 
+/* On its own (no info columns beside it) the statement runs the full width. */
+.footer__brand:only-child .footer__statement {
+  max-width: none;
+}
+
 .footer__column {
   display: flex;
   flex-direction: column;
