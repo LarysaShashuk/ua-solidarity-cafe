@@ -38,6 +38,12 @@ export const LINKS = {
   legal: "/legal",
 } as const;
 
+/* --------------------------------------------------------- Placeholder */
+
+export const COMING_SOON = {
+  message: "The site is coming soon...",
+};
+
 /* ---------------------------------------------------------------- Home */
 
 export const HOME_HERO = {
@@ -214,7 +220,7 @@ export interface SocialLink {
 export const FOOTER = {
   brand: "Solidarity Café",
   statement:
-    "Ukrainian Solidarity Café is non-partisan. We stand for Ukraine’s sovereignty and dignity, never for a political party.",
+    "Every Saturday at Le Public, Place du Jeu de Balle. Ukrainian home cooking, cultural events and catering with the surplus going to Ukraine.",
   cta: { label: "Book catering", href: LINKS.catering },
   columns: [
     { heading: "Find us", lines: ["Le Poste", "Place du Jeu de Balle 62", "1000 Brussels"] },

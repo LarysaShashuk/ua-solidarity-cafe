@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
 import { Footer } from "@/components/layout/Footer/Footer";
-import { Header } from "@/components/layout/Header/Header";
 import { PageShell } from "@/components/layout/PageShell/PageShell";
-import { FOOTER, LANGUAGES, LINKS, NAV_ITEMS } from "@/content/site";
+import { FOOTER } from "@/content/site";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -27,9 +26,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={dmSans.variable}>
       <body>
         <PageShell>
-          <Header navItems={NAV_ITEMS} languages={LANGUAGES} cta={{ label: "Book catering", href: LINKS.catering }} />
-          <main className="page-shell__main">{children}</main>
-          <Footer {...FOOTER} />
+          {/* Coming-soon mode: no header (the logo sits in the placeholder) and the footer shows only its statement. */}
+          <main className="page-shell__main page-shell__main--no-header">{children}</main>
+          <Footer statement={FOOTER.statement} />
         </PageShell>
       </body>
     </html>

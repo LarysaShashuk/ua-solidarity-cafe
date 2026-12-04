@@ -2,6 +2,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--section-gap);
+  box-sizing: border-box;
+  min-height: 100dvh;
   max-width: var(--page-max);
   margin: 0 auto;
   padding: 20px 0;
@@ -13,6 +15,12 @@
 .page-shell__main {
   display: flex;
   flex-direction: column;
+  flex: 1 0 auto;
   gap: var(--section-gap);
   margin-top: -24px;
+}
+
+/* With the header hidden there is nothing to tuck under. */
+.page-shell__main--no-header {
+  margin-top: 0;
 }
